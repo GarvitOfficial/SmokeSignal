@@ -1,6 +1,8 @@
 # SmokeSignal
 
-**[Live demo](https://garvitbhardwaj.dev/SmokeSignal/)** · [Source](https://github.com/GarvitOfficial/SmokeSignal)
+A 24-hour PM2.5 forecast for Delhi that ends in one decision a school can act on: it cuts the Brier score 32% against persistence and closes 59% of the gap between a fixed policy and a perfect forecast. **[Live demo →](https://garvitbhardwaj.dev/SmokeSignal/)** · [Source](https://github.com/GarvitOfficial/SmokeSignal)
+
+Built for the Global Mathematical Modeling & Innovation Challenge, submitted 27 December 2026.
 
 [![live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://garvitbhardwaj.dev/SmokeSignal/)
 ![python](https://img.shields.io/badge/python-3.10-blue)
@@ -8,8 +10,6 @@
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
 
 ![The site: the decision rule, the two forecast numbers, and the value curve that sets the threshold](demo.png)
-
-**Turning an uncertain air-quality forecast into one public decision.**
 
 Cities now have to make a binary decision from an uncertain air-quality forecast: keep tomorrow as planned, or move the day indoors. Almost nobody writes down the two numbers that decision depends on, which are the chance that tomorrow is hazardous and the ratio between what switching costs and what a hazardous day costs. So the call gets made by feel, or too late, or every day.
 
@@ -127,8 +127,10 @@ Set the school's own cost ratio $r = C/L$ once, as the disruption of an indoor d
 
 ```bash
 pip install -r requirements.txt
-python3 run_all.py        # about 40 s, writes results/ and figures/
+python3 run_all.py        # about 15 s, writes results/ and figures/
 ```
+
+`./reproduce.sh` runs the same two steps and prints the headline numbers for both folds at the end.
 
 To check one reported number: after the run, `results/metrics.json` has `folds.A.model.brier = 0.0838` and `folds.A.coverage80 = 0.7967`. The same numbers appear if you open `notebook.ipynb` and run the first code cell; the notebook uses the identical functions from `src/pm25.py`.
 
