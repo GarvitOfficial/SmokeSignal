@@ -68,8 +68,9 @@
   th { font-size:var(--t-xs); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:600; }
   td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
   tr.hi td { background:var(--accent-soft); font-weight:600; }
-  .tablewrap { overflow-x:auto; position:relative; }
-  .tablewrap::after { content:""; position:absolute; top:0; right:0; bottom:0; width:24px;
+  .tablewrap { overflow-x:auto; }
+  .tablewrap[aria-label="Results table"] { position:relative; }
+  .tablewrap[aria-label="Results table"]::after { content:""; position:absolute; top:0; right:0; bottom:0; width:24px;
     pointer-events:none; background:linear-gradient(90deg, transparent, var(--bg)); }
   .codewrap { position:relative; }
   .codewrap::after { content:""; position:absolute; top:0; right:0; bottom:0; width:24px;
