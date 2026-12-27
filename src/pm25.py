@@ -28,7 +28,6 @@ BASE_LEAD_DAYS = 1
 MET = ["temperature_2m", "relative_humidity_2m", "wind_speed_10m",
        "wind_direction_10m", "precipitation", "boundary_layer_height"]
 
-# --------------------------------------------------------------------------- data
 def load_hourly(site="delhi_center"):
     aq = pd.read_csv(os.path.join(DATA, f"pm25_{site}.csv"), parse_dates=["time"])
     met = pd.read_csv(os.path.join(DATA, "met_era5_delhi.csv"), parse_dates=["time"])
@@ -82,7 +81,6 @@ FULL = ["l_lag1", "l_lag2", "l_last6", "trend", "wind", "log_blh", "temp", "rh",
 NO_MET = ["l_lag1", "l_lag2", "l_last6", "trend", "doy_sin1", "doy_cos1",
           "doy_sin2", "doy_cos2"]
 
-# -------------------------------------------------------------------------- model
 def fit_ridge(X, y, lam):
     mu, sd = X.mean(0), X.std(0)
     sd[sd == 0] = 1.0
@@ -112,7 +110,6 @@ def blocked_cv_lambda(df, feats, lams=(0.3, 1, 3, 10, 30, 100, 300), n_blocks=6)
     best = min(lams, key=lambda l: np.mean(mse[l]))
     return best, {str(k): float(np.mean(v)) for k, v in mse.items()}
 
-# --------------------------------------------------------------------- evaluation
 def conformal(pred_cal, y_cal):
     """Split-conformal residual pool: the empirical distribution of past errors."""
     return y_cal - pred_cal
