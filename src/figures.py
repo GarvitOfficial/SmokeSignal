@@ -27,7 +27,6 @@ def _save(fig, name):
     plt.close(fig)
     return path
 
-# --------------------------------------------------------------- 1 seasonality
 def fig_seasonality(hourly, theta=120.0):
     daily = hourly.pm2_5.resample("D").mean()
     win = daily[daily.index.month.isin([10, 11, 12, 1, 2, 3])]
@@ -54,7 +53,6 @@ def fig_seasonality(hourly, theta=120.0):
     ax.set_xlabel("")
     return _save(fig, "fig1_seasonality.png")
 
-# ------------------------------------------------------------ 2 forecast track
 def fig_forecast(te, pred, resid, theta=120.0, title=None):
     lo, hi = np.exp(pred + np.quantile(resid, 0.10)), np.exp(pred + np.quantile(resid, 0.90))
     obs = np.exp(te.y.values)
@@ -72,7 +70,6 @@ def fig_forecast(te, pred, resid, theta=120.0, title=None):
     ax.legend(loc="upper right", ncol=1, fontsize=8.5)
     return _save(fig, "fig2_forecast_track.png")
 
-# -------------------------------------------------------------- 3 calibration
 def fig_calibration(y, prob, theta=120.0, model_brier=None, pers_brier=None):
     obs = (y > np.log(theta)).astype(float)
     bins = np.array([0, .05, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1.0])
@@ -113,7 +110,6 @@ def fig_calibration(y, prob, theta=120.0, model_brier=None, pers_brier=None):
     fig.tight_layout()
     return _save(fig, "fig3_calibration.png")
 
-# ------------------------------------------------------------------ 4 value
 def fig_value(ratio, value, model, never, always, band, base_ratio=0.2, extra=None):
     fig, ax = plt.subplots(figsize=(9.2, 4.8))
     lo, hi, peak = band
@@ -138,7 +134,6 @@ def fig_value(ratio, value, model, never, always, band, base_ratio=0.2, extra=No
     ax.text(0.735, -0.105, "switching costs most of\nthe harm: wait for the day", fontsize=8.5, color="#5b6b76")
     return _save(fig, "fig4_value_curve.png")
 
-# -------------------------------------------------------------- 5 sensitivity
 def fig_sensitivity(th_labels, th_vals, lead_labels, lead_vals, met_labels, met_vals,
                     lead_band=None):
     fig, axes = plt.subplots(1, 3, figsize=(10.8, 3.9))
@@ -164,7 +159,6 @@ def fig_sensitivity(th_labels, th_vals, lead_labels, lead_vals, met_labels, met_
     fig.tight_layout()
     return _save(fig, "fig5_sensitivity.png")
 
-# ------------------------------------------------------------------ 6 week
 def fig_week(te, prob, ratio=0.2, theta=120.0, start="2025-12-06", days=14):
     m = (te.date >= start) & (te.date < pd.Timestamp(start) + pd.Timedelta(days=days))
     sub = te[m].reset_index(drop=True)
