@@ -1,5 +1,14 @@
 # SmokeSignal
 
+**[Live demo](https://garvitbhardwaj.dev/SmokeSignal/)** · [Source](https://github.com/GarvitOfficial/SmokeSignal)
+
+[![live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://garvitbhardwaj.dev/SmokeSignal/)
+![python](https://img.shields.io/badge/python-3.10-blue)
+![reproduce](https://img.shields.io/badge/reproduce-one%20command-brightgreen)
+![licence](https://img.shields.io/badge/licence-MIT-blue)
+
+![The site: the decision rule, the two forecast numbers, and the value curve that sets the threshold](demo.png)
+
 **Turning an uncertain air-quality forecast into one public decision.**
 
 Cities now have to make a binary decision from an uncertain air-quality forecast: keep tomorrow as planned, or move the day indoors. Almost nobody writes down the two numbers that decision depends on, which are the chance that tomorrow is hazardous and the ratio between what switching costs and what a hazardous day costs. So the call gets made by feel, or too late, or every day.
@@ -133,6 +142,10 @@ Environment: Python 3.10.12, numpy 2.2.6, pandas 2.3.3, matplotlib 3.10.9. Rando
 * Temperature, humidity, wind, precipitation, boundary layer height, hourly, same period: [Open-Meteo historical weather API](https://open-meteo.com/en/docs/historical-weather-api), ERA5.
 * Thresholds and school measures: CPCB National Air Quality Index breakpoints (PM2.5 24 h: 91-120 µg/m³ = AQI 201-300, 121-250 = 301-400, 251-380 = 401-500); CAQM revised GRAP schedule, 29 September 2026.
 * Methods: ridge regression (Hoerl and Kennard, 1970); split conformal prediction (Vovk et al., 2005; Angelopoulos and Bates, 2021); cost-loss and relative economic value (Richardson, 2000); Brier score decomposition (Murphy, 1973).
+
+## Tech stack
+
+Python 3.10 with numpy, pandas and matplotlib, plus a static HTML page for the write-up. Ridge regression, split conformal prediction and the cost-loss rule are written out in `src/pm25.py`; no model is trained outside the repository, and no API key is needed to reproduce any number.
 
 ## Layout
 
